@@ -79,7 +79,6 @@ body.shook .wrap{animation:sh .45s}
   <div class="stage" aria-hidden="true"><svg viewBox="0 0 400 300"><use href="#gunArt"/></svg></div>
   <div class="sheet">
     <div id="names"></div>
-    <button class="ghost" id="bAdd">+ Ajouter un joueur</button>
     <button id="bPlay">Jouer</button>
     <div class="row"><button class="ghost" id="bHub">Tous les jeux</button><button class="ghost" id="bRules1">Les règles</button></div>
   </div>
@@ -144,11 +143,11 @@ body.shook .wrap{animation:sh .45s}
 <div class="modal hidden" id="rules"><div class="sheet">
   <h2>Les règles</h2>
   <ul>
-    <li>De 2 à 6 joueurs sur le même téléphone. Le barillet a <b>6 chambres</b> et <b>une seule balle</b>.</li>
+    <li>À deux sur le même téléphone. Le barillet a <b>6 chambres</b> et <b>une seule balle</b>.</li>
     <li>Chacun son tour, on appuie sur la détente. <b>Clic</b> : tu es sauvé, au suivant. <b>BANG</b> : tu es éliminé.</li>
     <li>Plus on avance, plus le risque monte : 1 sur 6, puis 1 sur 5, 1 sur 4…</li>
     <li>Une fois par manche, chaque joueur peut <b>faire tourner le barillet</b> avant de tirer : le risque revient à 1 sur 6.</li>
-    <li>Après chaque BANG, on recharge et on fait tourner. Le <b>dernier joueur en vie</b> gagne.</li>
+    <li>Après chaque BANG, on recharge et on fait tourner. Celui qui reste en vie gagne.</li>
   </ul>
   <button id="bRulesOk">Compris</button>
 </div></div>
@@ -180,12 +179,12 @@ function sfx(k){try{unlock();if(!AC)return;const t=AC.currentTime+.01;
   else if(k==='heart'){tone(70,55,t,.12,'sine',.6);tone(70,55,t+.18,.12,'sine',.45)}
   else if(k==='win'){[523,659,784,1047,784,1047,1319].forEach((f,j)=>tone(f,f,t+j*.12,.2,'triangle',.22))}}catch(e){}}
 /* ---------- accueil : joueurs ---------- */
-let names=(()=>{try{const v=JSON.parse(localStorage.getItem('rr_names')||'null');if(Array.isArray(v)&&v.length>=2)return v.slice(0,6)}catch(e){}return['','']})();
-function drawNames(){$('names').innerHTML=names.map((n,i)=>`<div class="nm"><i style="background:${COLS[i]}"></i><input data-i="${i}" value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="12" autocomplete="off">${names.length>2?`<button class="ghost" data-del="${i}" aria-label="Retirer">✕</button>`:''}</div>`).join('');
+let names=(()=>{try{const v=JSON.parse(localStorage.getItem('rr_names')||'null');if(Array.isArray(v)&&v.length>=2)return v.slice(0,2)}catch(e){}return['','']})();
+function drawNames(){$('names').innerHTML=names.map((n,i)=>`<div class="nm"><i style="background:${COLS[i]}"></i><input data-i="${i}" value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="12" autocomplete="off"></div>`).join('');
   $('names').querySelectorAll('input').forEach(x=>x.oninput=()=>{names[+x.dataset.i]=x.value});
-  $('names').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{names.splice(+b.dataset.del,1);drawNames()});
-  $('bAdd').classList.toggle('hidden',names.length>=6)}
-drawNames();$('bAdd').onclick=()=>{if(names.length<6){names.push('');drawNames()}};
+  
+}
+drawNames();
 /* ---------- état ---------- */
 let P=[],turn=0,pos=0,bullet=0,busy=false,spun=[],ang=0,wins={};
 function holes(){const h=[];for(let k=0;k<6;k++){const a=(k*60-90)*Math.PI/180,x=200+38*Math.cos(a),y=150+38*Math.sin(a);
